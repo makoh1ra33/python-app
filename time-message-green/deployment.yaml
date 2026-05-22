@@ -1,0 +1,48 @@
+# time-message-green Deployment
+#
+# 役割:
+#   - python:3.13-alpine で ConfigMap の server.py を実行する
+#   - 環境変数 MESSAGE の値を書き換えてコミット・push することで
+#     Argo CD の Auto-Sync 動作 (Pod 再デプロイ) を確認する
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: time-message-green
+  namespace: time-message-green
+  labels:
+    app: time-message-green
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: time-message-green
+  template:
+    metadata:
+      labels:
+        app: time-message-green
+    spec:
+      containers:
+        - name: time-message-green
+          image: python:3.13-alpine
+          command: ["python", "/app/server.py"]
+          env:
+            - name: MESSAGE
+              value: "hello from time-message-green (main)"
+            - name: TZ
+              value: Asia/Tokyo
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - name: script
+              mountPath: /app
+              readOnly: true
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+      volumes:
+        - name: script
+          configMap:
+            name: time-message-green-script

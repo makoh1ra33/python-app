@@ -1,0 +1,18 @@
+# time-message-green Service
+#
+# 役割:
+#   - Deployment への ClusterIP アクセスを提供
+#   - ローカルからのアクセスは kubectl port-forward 経由で行う
+apiVersion: v1
+kind: Service
+metadata:
+  name: time-message-green
+  namespace: time-message-green
+spec:
+  type: ClusterIP
+  selector:
+    app: time-message-green
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
