@@ -27,7 +27,7 @@ spec:
           command: ["python", "/app/server.py"]
           env:
             - name: MESSAGE
-              value: "hello from time-message-green (v1)"
+              value: "hello from time-message-green (v2)"
             - name: TZ
               value: Asia/Tokyo
           ports:
